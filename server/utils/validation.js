@@ -25,3 +25,59 @@ export function validateLogin({ email, password }) {
   if (!password) errors.password = 'Password is required.';
   return { errors };
 }
+
+export function validateNote(input = {}) {
+  const errors = {};
+  const title = typeof input.title === 'string' ? input.title.trim() : '';
+  const content = typeof input.content === 'string' ? input.content : '';
+  const categoryId = input.categoryId ?? null;
+  const tags = Array.isArray(input.tags) ? input.tags.filter((t) => typeof t === 'string').map((t) => t.trim().toLowerCase()).filter(Boolean).slice(0, 20) : [];
+
+  if (!title || title.length > 200) errors.title = 'Title is required and must be 200 characters or fewer.';
+  if (content.length > 100000) errors.content = 'Content is too large.';
+  if (categoryId !== null && (!Number.isInteger(categoryId) || categoryId < 1)) errors.categoryId = 'Invalid category.';
+
+  return { errors, value: { title, content, categoryId, tags, isPinned: !!input.isPinned, isArchived: !!input.isArchived } };
+}
+
+export function validateNotePatch(input = {}) {
+  const errors = {};
+  const value = {};
+  if (input.title !== undefined) {
+    const title = typeof input.title === 'string' ? input.title.trim() : '';
+    if (!title || title.length > 200) errors.title = 'Title is required and must be 200 characters or fewer.';
+    else value.title = title;
+  }
+  if (input.content !== undefined) {
+    if (typeof input.content !== 'string' || input.content.length > 100000) errors.content = 'Invalid content.';
+    else value.content = input.content;
+  }
+  if (input.categoryId !== undefined) {
+    if (input.categoryId !== null && (!Number.isInteger(input.categoryId) || input.categoryId < 1)) errors.categoryId = 'Invalid category.';
+    else value.categoryId = input.categoryId;
+  }
+  if (input.tags !== undefined) {
+    if (!Array.isArray(input.tags)) errors.tags = 'Tags must be an array.';
+    else value.tags = input.tags.filter((t) => typeof t === 'string').map((t) => t.trim().toLowerCase()).filter(Boolean).slice(0, 20);
+  }
+  if (input.isPinned !== undefined) value.isPinned = !!input.isPinned;
+  if (input.isArchived !== undefined) value.isArchived = !!input.isArchived;
+  return { errors, value };
+}
+
+export function validateCategory(input = {}) {
+  const errors = {};
+  const name = typeof input.name === 'string' ? input.name.trim() : '';
+  const color = typeof input.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(input.color) ? input.color : '#64748b';
+  if (!name || name.length > 60) errors.name = 'Category name is required and must be 60 characters or fewer.';
+  return { errors, value: { name, color } };
+}
+
+export function validateTag(input = {}) {
+  const errors = {};
+  const name = typeof input.name === 'string' ? input.name.trim().toLowerCase() : '';
+  if (!name || name.length > 40 || !/^[a-z0-9][a-z0-9\s_-]*$/.test(name)) {
+    errors.name = 'Tag must be 1-40 characters using letters, numbers, spaces, dashes, or underscores.';
+  }
+  return { errors, value: { name } };
+}

@@ -6,6 +6,7 @@ import { AppLayout } from './layouts/AppLayout.jsx';
 import { ProtectedRoute } from './layouts/ProtectedRoute.jsx';
 import { DashboardPage } from './pages/DashboardPage.jsx';
 import { NotesPage } from './pages/NotesPage.jsx';
+import { NoteEditorPage } from './pages/NoteEditorPage.jsx';
 import { JournalPage } from './pages/JournalPage.jsx';
 import { BookmarksPage } from './pages/BookmarksPage.jsx';
 import { CollectionsPage } from './pages/CollectionsPage.jsx';
@@ -29,6 +30,8 @@ export default function App() {
           <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/notes" element={<NotesPage />} />
+            <Route path="/notes/new" element={<NoteEditorPage />} />
+            <Route path="/notes/:id/edit" element={<NoteEditorPage />} />
             <Route path="/journal" element={<JournalPage />} />
             <Route path="/bookmarks" element={<BookmarksPage />} />
             <Route path="/collections" element={<CollectionsPage />} />

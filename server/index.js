@@ -5,6 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import './database/index.js';
 import authRoutes from './routes/auth.routes.js';
+import notesRoutes from './routes/notes.routes.js';
+import taxonomyRoutes from './routes/taxonomy.routes.js';
 
 const app = express();
 const port = Number(process.env.PORT || 3001);
@@ -23,6 +25,8 @@ app.use((req, res, next) => {
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', authRoutes);
+app.use('/api/notes', notesRoutes);
+app.use('/api/taxonomy', taxonomyRoutes);
 
 app.use('/api', (_req, res) => res.status(404).json({ errors: { api: 'Route not found.' } }));
 
