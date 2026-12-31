@@ -1,9 +1,15 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
+import { useAuth } from './hooks/useAuth.js';
 import { AuthLayout } from './pages/AuthPage.jsx';
 import { AppLayout } from './layouts/AppLayout.jsx';
 import { ProtectedRoute } from './layouts/ProtectedRoute.jsx';
 import { DashboardPage } from './pages/DashboardPage.jsx';
+import { NotesPage } from './pages/NotesPage.jsx';
+import { JournalPage } from './pages/JournalPage.jsx';
+import { BookmarksPage } from './pages/BookmarksPage.jsx';
+import { CollectionsPage } from './pages/CollectionsPage.jsx';
+import { SettingsPage } from './pages/SettingsPage.jsx';
 import { NotFoundPage } from './pages/NotFoundPage.jsx';
 
 function RootRoute() {
@@ -22,6 +28,11 @@ export default function App() {
           <Route path="/register" element={<AuthLayout mode="register" />} />
           <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/notes" element={<NotesPage />} />
+            <Route path="/journal" element={<JournalPage />} />
+            <Route path="/bookmarks" element={<BookmarksPage />} />
+            <Route path="/collections" element={<CollectionsPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

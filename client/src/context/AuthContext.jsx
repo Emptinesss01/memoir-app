@@ -1,13 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { authService } from '../services/auth.service.js';
-
-const AuthContext = createContext(null);
+import { AuthContext } from './authContext.js';
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const refreshUser = useCallback(async () => {
+  const applyUser = useCallback(async () => {
     try {
       const data = await authService.me();
       setUser(data.user);
@@ -15,14 +14,23 @@ export function AuthProvider({ children }) {
     } catch {
       setUser(null);
       return null;
-    } finally {
-      setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    refreshUser();
-  }, [refreshUser]);
+    let cancelled = false;
+    authService.me()
+      .then((data) => { if (!cancelled) setUser(data.user); })
+      .catch(() => { if (!cancelled) setUser(null); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, []);
+
+  const refreshUser = useCallback(async () => {
+    const current = await applyUser();
+    setLoading(false);
+    return current;
+  }, [applyUser]);
 
   const login = useCallback(async (credentials) => {
     const data = await authService.login(credentials);
@@ -43,10 +51,4 @@ export function AuthProvider({ children }) {
 
   const value = useMemo(() => ({ user, loading, login, register, logout, refreshUser }), [user, loading, login, register, logout, refreshUser]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) throw new Error('useAuth must be used within AuthProvider.');
-  return context;
 }
