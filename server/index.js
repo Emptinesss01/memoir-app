@@ -57,4 +57,9 @@ app.use((err, _req, res, _next) => {
   res.status(err.status || 500).json({ errors: { server: 'Something went wrong. Please try again.' } });
 });
 
-app.listen(port, () => console.log(`Memoir API listening on http://localhost:${port}`));
+export default app;
+
+const isMainModule = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMainModule) {
+  app.listen(port, () => console.log(`Memoir API listening on http://localhost:${port}`));
+}
