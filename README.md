@@ -11,6 +11,7 @@ Memoir is a personal knowledge management and journaling application for capturi
 - Notes with rich text editing, categories, tags, pinning, archiving, restore, and search
 - Journal entries with moods, tags, writing prompts, search, and calendar view
 - Bookmark library with URL validation, descriptions, tags, collections, search, and copy/open actions
+- Dedicated Collections page for creating, renaming, deleting, and browsing bookmark collections
 - Global search across notes, journal entries, and bookmarks with type and date filters
 - Related content links between notes and journal entries
 - Recently accessed content tracking
@@ -29,6 +30,7 @@ Memoir is a personal knowledge management and journaling application for capturi
 - HTTP-only cookie JWT sessions
 - bcrypt password hashing
 - Lucide React icons
+- Playwright for browser end-to-end tests (dev only)
 
 ## Project structure
 
@@ -51,6 +53,8 @@ memoir-app/
     ├── services/
     ├── database/
     └── utils/
+├── e2e/                  # Playwright end-to-end tests
+└── playwright.config.js
 ```
 
 ## Prerequisites
@@ -106,12 +110,21 @@ Vite proxies `/api` requests to the Express server during development.
 ## Verification
 
 ```bash
-npm test
+npm test                  # unit + API integration tests (temporary SQLite DB)
 npm --prefix client run lint
 npm run build
 ```
 
-The test suite covers validation and HTML sanitization. Lint and build verify the frontend.
+`npm test` covers validation, sanitization, and a full API integration suite (auth, CRUD, search, privacy, settings, export, account deletion) against a temporary database.
+
+For browser end-to-end tests, install the browser once and then run:
+
+```bash
+npm run e2e:install
+npm run test:e2e
+```
+
+`npm run test:e2e` builds the client, starts the production server on port 3100 with a throwaway database, and runs the Playwright smoke suite in `e2e/`.
 
 ## Production build
 
@@ -158,6 +171,7 @@ For production, set:
 - Bookmark URLs are restricted to HTTP and HTTPS.
 - Account deletion requires password confirmation.
 - JSON export does not include password hashes.
+- Auth endpoints (register/login) are rate limited per IP.
 
 ## Current implementation status
 

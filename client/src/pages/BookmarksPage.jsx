@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Bookmark, Plus, Search } from 'lucide-react';
 import { bookmarksService, collectionsService } from '../services/bookmarks.service.js';
 import { BookmarkCard } from '../components/BookmarkCard.jsx';
@@ -8,7 +9,8 @@ import { Button } from '../components/Button.jsx';
 export function BookmarksPage() {
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [collectionFilter, setCollectionFilter] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const collectionFilter = searchParams.get('collection') ?? '';
   const [bookmarks, setBookmarks] = useState([]);
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -34,6 +36,13 @@ export function BookmarksPage() {
       .catch((err) => { if (!cancelled) { setError(err.message); setLoading(false); } });
     return () => { cancelled = true; };
   }, [debouncedSearch, collectionFilter]);
+
+  function setCollectionFilter(value) {
+    const next = new URLSearchParams(searchParams);
+    if (value) next.set('collection', value);
+    else next.delete('collection');
+    setSearchParams(next, { replace: true });
+  }
 
   async function handleCreateCollection(event) {
     event.preventDefault();

@@ -256,6 +256,29 @@ h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
 .bookmark-meta small { color: var(--muted); font-size: 0.78rem; margin-left: auto; }
 .bookmark-actions { top: 0.6rem; right: 0.6rem; }
 
+.collections-summary { margin: -0.5rem 0 1rem; font-size: 0.9rem; }
+.collection-create-card { display: flex; align-items: flex-end; gap: 0.75rem; padding: 1rem 1.15rem; margin-bottom: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.collection-create-fields { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.collection-create-fields input { min-height: 44px; border: 1px solid var(--border); border-radius: 10px; padding: 0 0.8rem; background: var(--surface); color: var(--text); font: inherit; outline: none; }
+.collection-create-fields input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.collections-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.collection-card { display: flex; flex-direction: column; gap: 0.6rem; transition: box-shadow 0.15s ease, transform 0.15s ease; }
+.collection-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.collection-card-head { display: flex; align-items: center; gap: 0.85rem; }
+.collection-card-titles { min-width: 0; display: grid; }
+.collection-card-titles h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.collection-card-actions { display: flex; align-items: center; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+.collection-card-actions .button { margin-right: auto; }
+.collection-edit-form { display: grid; gap: 0.6rem; }
+.collection-edit-form input { min-height: 42px; border: 1px solid var(--border); border-radius: 10px; padding: 0 0.8rem; background: var(--surface); color: var(--text); font: inherit; outline: none; }
+.collection-edit-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.collection-edit-actions { display: flex; gap: 0.5rem; }
+
+@media (max-width: 640px) {
+  .collection-create-card { flex-direction: column; align-items: stretch; }
+  .collection-create-fields { grid-template-columns: 1fr; }
+}
+
 .plain-input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.85rem; background: var(--surface); color: var(--text); font: inherit; outline: none; resize: vertical; }
 .plain-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .url-input-row { display: flex; gap: 0.5rem; align-items: center; }
