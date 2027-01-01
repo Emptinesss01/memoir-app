@@ -82,6 +82,70 @@ export function validateTag(input = {}) {
   return { errors, value: { name } };
 }
 
+export function normalizeUrl(input) {
+  if (typeof input !== 'string') return null;
+  const trimmed = input.trim();
+  if (!trimmed || trimmed.length > 2000) return null;
+  const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const url = new URL(candidate);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+    if (!url.hostname.includes('.')) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+export function validateBookmark(input = {}, { partial = false } = {}) {
+  const errors = {};
+  const value = {};
+
+  if (!partial || input.url !== undefined) {
+    const url = normalizeUrl(input.url);
+    if (!url) errors.url = 'Enter a valid http(s) URL.';
+    else value.url = url;
+  }
+  if (!partial || input.title !== undefined) {
+    const title = typeof input.title === 'string' ? input.title.trim() : '';
+    if (title.length > 200) errors.title = 'Title must be 200 characters or fewer.';
+    else value.title = title;
+  }
+  if (!partial || input.description !== undefined) {
+    const description = typeof input.description === 'string' ? input.description.trim() : '';
+    if (description.length > 2000) errors.description = 'Description must be 2000 characters or fewer.';
+    else value.description = description;
+  }
+  if (!partial || input.collectionId !== undefined) {
+    const collectionId = input.collectionId ?? null;
+    if (collectionId !== null && (!Number.isInteger(collectionId) || collectionId < 1)) errors.collectionId = 'Invalid collection.';
+    else value.collectionId = collectionId;
+  }
+  if (!partial || input.tags !== undefined) {
+    value.tags = Array.isArray(input.tags)
+      ? input.tags.filter((t) => typeof t === 'string').map((t) => t.trim().toLowerCase()).filter(Boolean).slice(0, 20)
+      : [];
+  }
+
+  return { errors, value };
+}
+
+export function validateCollection(input = {}, { partial = false } = {}) {
+  const errors = {};
+  const value = {};
+  if (!partial || input.name !== undefined) {
+    const name = typeof input.name === 'string' ? input.name.trim() : '';
+    if (!name || name.length > 80) errors.name = 'Collection name is required and must be 80 characters or fewer.';
+    else value.name = name;
+  }
+  if (!partial || input.description !== undefined) {
+    const description = typeof input.description === 'string' ? input.description.trim() : '';
+    if (description.length > 500) errors.description = 'Description must be 500 characters or fewer.';
+    else value.description = description;
+  }
+  return { errors, value };
+}
+
 export const MOODS = ['great', 'good', 'okay', 'low', 'rough'];
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 

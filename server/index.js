@@ -8,6 +8,8 @@ import authRoutes from './routes/auth.routes.js';
 import notesRoutes from './routes/notes.routes.js';
 import taxonomyRoutes from './routes/taxonomy.routes.js';
 import journalRoutes from './routes/journal.routes.js';
+import bookmarksRoutes from './routes/bookmarks.routes.js';
+import collectionsRoutes from './routes/collections.routes.js';
 
 const app = express();
 const port = Number(process.env.PORT || 3001);
@@ -29,6 +31,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/notes', notesRoutes);
 app.use('/api/taxonomy', taxonomyRoutes);
 app.use('/api/journal', journalRoutes);
+app.use('/api/bookmarks', bookmarksRoutes);
+app.use('/api/collections', collectionsRoutes);
 
 app.use('/api', (_req, res) => res.status(404).json({ errors: { api: 'Route not found.' } }));
 
