@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { BookOpenText, Bookmark, CalendarDays, LayoutDashboard, LogOut, Menu, NotebookPen, Settings, X } from 'lucide-react';
+import { BookOpenText, Bookmark, CalendarDays, LayoutDashboard, LogOut, Menu, NotebookPen, Search, Settings, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.js';
 
 const navigation = [
@@ -9,6 +9,7 @@ const navigation = [
   { to: '/journal', label: 'Journal', icon: CalendarDays },
   { to: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
   { to: '/collections', label: 'Collections', icon: BookOpenText },
+  { to: '/search', label: 'Search', icon: Search },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
 

@@ -4,6 +4,7 @@ import { ArrowLeft, Plus, Save, Trash2 } from 'lucide-react';
 import { notesService, taxonomyService } from '../services/notes.service.js';
 import { RichTextEditor } from '../components/RichTextEditor.jsx';
 import { TagInput } from '../components/TagInput.jsx';
+import { RelatedContent } from '../components/RelatedContent.jsx';
 import { Button } from '../components/Button.jsx';
 
 export function NoteEditorPage() {
@@ -136,6 +137,8 @@ export function NoteEditorPage() {
           <span>Content</span>
           <RichTextEditor initialHtml={contentHtml} onChange={setContentHtml} />
         </div>
+
+        {isEditing && <RelatedContent sourceType="note" sourceId={id} />}
 
         {error && <div className="form-error" role="alert">{error}</div>}
 

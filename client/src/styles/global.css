@@ -254,6 +254,50 @@ h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
   .bookmark-actions { position: static; margin-top: 0.5rem; }
 }
 
+.search-hero { display: flex; align-items: center; gap: 0.75rem; padding: 0.4rem 0.4rem 0.4rem 1rem; margin-bottom: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); color: var(--muted); max-width: 720px; }
+.search-hero:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search-hero input { flex: 1; min-height: 48px; border: 0; outline: none; background: transparent; color: var(--text); font-size: 1.05rem; }
+.search-filters { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+.date-filters { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.date-filters label { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.date-filters input { min-height: 38px; border: 1px solid var(--border); border-radius: 9px; padding: 0 0.6rem; background: var(--surface); color: var(--text); }
+.search-results { display: grid; gap: 2rem; }
+.search-group h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem; margin-bottom: 0.9rem; }
+.search-group h2 span { font-size: 0.8rem; color: var(--muted); font-weight: 600; background: var(--surface-soft); border-radius: 999px; padding: 0.1rem 0.55rem; }
+.search-cards { display: grid; gap: 0.75rem; }
+.search-card { display: flex; align-items: flex-start; gap: 0.9rem; padding: 1rem 1.15rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; color: inherit; transition: box-shadow 0.15s ease, transform 0.15s ease; }
+.search-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.search-card-icon { width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; color: var(--accent); background: var(--accent-soft); }
+.search-card-body { min-width: 0; display: grid; gap: 0.25rem; flex: 1; }
+.search-card-body strong { overflow-wrap: anywhere; }
+.search-card-body p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.search-card-body small { color: var(--muted); font-size: 0.78rem; }
+.search-card-arrow { color: var(--muted); flex-shrink: 0; margin-top: 0.3rem; }
+
+.recent-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.recent-list a { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.6rem 0.5rem; border-radius: 9px; text-decoration: none; color: inherit; }
+.recent-list a:hover { background: var(--surface-soft); }
+.recent-list svg { color: var(--accent); flex-shrink: 0; margin-top: 0.2rem; }
+.recent-list span { min-width: 0; display: grid; }
+.recent-list strong { font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-list small { color: var(--muted); font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.section-heading svg { color: var(--accent); }
+
+.related-content .relation-list { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.35rem; }
+.related-content .relation-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 9px; font-size: 0.88rem; }
+.related-content .relation-list a { color: var(--accent); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.relation-add { display: flex; gap: 0.5rem; align-items: center; }
+.relation-add select { flex: 1; min-height: 40px; border: 1px solid var(--border); border-radius: 10px; padding: 0 0.6rem; background: var(--surface); color: var(--text); font-size: 0.88rem; }
+.relation-add select:first-child { flex: 0 0 130px; }
+.relation-add .icon-button:disabled { opacity: 0.4; cursor: default; }
+
+@media (max-width: 640px) {
+  .search-hero { flex-wrap: wrap; }
+  .search-hero .button { width: 100%; }
+  .relation-add { flex-direction: column; align-items: stretch; }
+  .relation-add select { width: 100%; }
+}
+
 @media (max-width: 900px) {
   .stats-grid, .dashboard-grid { grid-template-columns: 1fr; }
   .dashboard-grid .prompt-card { grid-column: auto; }

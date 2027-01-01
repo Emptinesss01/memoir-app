@@ -1,6 +1,7 @@
 import db from '../database/index.js';
 import { sanitizeNoteContent } from '../utils/sanitize.js';
 import { validateNote, validateNotePatch } from '../utils/validation.js';
+import { recordAccess } from '../services/activity.service.js';
 
 const MAX_SEARCH_LENGTH = 200;
 
@@ -85,6 +86,7 @@ export function listNotes(req, res) {
 export function getNote(req, res) {
   const row = db.prepare(`${NOTE_SELECT} WHERE n.id = ? AND n.user_id = ?`).get(req.params.id, req.userId);
   if (!row) return res.status(404).json({ errors: { note: 'Note not found.' } });
+  recordAccess(req.userId, 'note', row.id);
   return res.json({ note: serializeNote(row) });
 }
 

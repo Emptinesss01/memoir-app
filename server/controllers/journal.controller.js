@@ -2,6 +2,7 @@ import db from '../database/index.js';
 import { sanitizeNoteContent } from '../utils/sanitize.js';
 import { getDailyPrompt } from '../utils/prompts.js';
 import { isValidEntryDate, validateJournalEntry } from '../utils/validation.js';
+import { recordAccess } from '../services/activity.service.js';
 
 const MAX_SEARCH_LENGTH = 200;
 const MONTH_PATTERN = /^\d{4}-\d{2}$/;
@@ -101,6 +102,7 @@ export function getEntryByDate(req, res) {
 export function getEntry(req, res) {
   const row = findEntry(req.userId, req.params.id);
   if (!row) return res.status(404).json({ errors: { entry: 'Journal entry not found.' } });
+  recordAccess(req.userId, 'journal', row.id);
   return res.json({ entry: serializeEntry(row) });
 }
 

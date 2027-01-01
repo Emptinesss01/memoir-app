@@ -6,6 +6,7 @@ import { taxonomyService } from '../services/notes.service.js';
 import { RichTextEditor } from '../components/RichTextEditor.jsx';
 import { TagInput } from '../components/TagInput.jsx';
 import { MoodPicker } from '../components/MoodPicker.jsx';
+import { RelatedContent } from '../components/RelatedContent.jsx';
 import { Button } from '../components/Button.jsx';
 
 function todayString() {
@@ -133,6 +134,8 @@ export function JournalEditorPage() {
           <span>Entry</span>
           <RichTextEditor initialHtml={contentHtml} onChange={setContentHtml} placeholder="Dear diary…" />
         </div>
+
+        {editing && <RelatedContent sourceType="journal" sourceId={entryId} />}
 
         {error && <div className="form-error" role="alert">{error}</div>}
 

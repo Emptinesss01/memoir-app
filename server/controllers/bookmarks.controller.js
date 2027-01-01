@@ -1,5 +1,6 @@
 import db from '../database/index.js';
 import { validateBookmark, validateCollection } from '../utils/validation.js';
+import { recordAccess } from '../services/activity.service.js';
 
 const MAX_SEARCH_LENGTH = 200;
 
@@ -86,6 +87,7 @@ export function listBookmarks(req, res) {
 export function getBookmark(req, res) {
   const row = findBookmark(req.userId, req.params.id);
   if (!row) return res.status(404).json({ errors: { bookmark: 'Bookmark not found.' } });
+  recordAccess(req.userId, 'bookmark', row.id);
   return res.json({ bookmark: serializeBookmark(row) });
 }
 

@@ -10,6 +10,7 @@ import { NoteEditorPage } from './pages/NoteEditorPage.jsx';
 import { JournalPage } from './pages/JournalPage.jsx';
 import { JournalEditorPage } from './pages/JournalEditorPage.jsx';
 import { BookmarkEditorPage } from './pages/BookmarkEditorPage.jsx';
+import { SearchPage } from './pages/SearchPage.jsx';
 import { BookmarksPage } from './pages/BookmarksPage.jsx';
 import { CollectionsPage } from './pages/CollectionsPage.jsx';
 import { SettingsPage } from './pages/SettingsPage.jsx';
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="/bookmarks/new" element={<BookmarkEditorPage />} />
             <Route path="/bookmarks/:id/edit" element={<BookmarkEditorPage />} />
             <Route path="/collections" element={<CollectionsPage />} />
+            <Route path="/search" element={<SearchPage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />

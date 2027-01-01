@@ -1,5 +1,7 @@
-import { useState } from 'react';
-import { ArrowRight, BookOpenText, CalendarDays, Feather, Link2, NotebookPen, Plus } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, BookOpenText, CalendarDays, Feather, History, Link2, NotebookPen, Plus } from 'lucide-react';
+import { recentService } from '../services/search.service.js';
 import { useAuth } from '../hooks/useAuth.js';
 import { Button } from '../components/Button.jsx';
 import { Card } from '../components/Card.jsx';
@@ -18,8 +20,20 @@ const overview = [
   { label: 'Bookmarks', value: '0', icon: Link2 },
 ];
 
+const TYPE_ROUTES = {
+  note: (id) => `/notes/${id}/edit`,
+  journal: (id) => `/journal/${id}/edit`,
+  bookmark: (id) => `/bookmarks/${id}/edit`,
+};
+const TYPE_ICONS = { note: NotebookPen, journal: CalendarDays, bookmark: Link2 };
+
 export function DashboardPage() {
   const { user } = useAuth();
+  const [recentItems, setRecentItems] = useState([]);
+
+  useEffect(() => {
+    recentService.list().then((data) => setRecentItems(data.items.slice(0, 5))).catch(() => {});
+  }, []);
   const firstName = user?.displayName?.split(' ')[0] || 'there';
   const [today] = useState(() => new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date()));
   const [prompt] = useState(() => prompts[Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000) % prompts.length]);
@@ -59,6 +73,27 @@ export function DashboardPage() {
         <Card>
           <div className="section-heading"><h2>Recent journal entries</h2><Button to="/journal" variant="secondary">View journal</Button></div>
           <div className="empty-list"><CalendarDays size={28} /><p>Your reflections will appear here.</p></div>
+        </Card>
+
+        <Card>
+          <div className="section-heading"><h2><History size={17} /> Recently accessed</h2><Button to="/search" variant="secondary">Search</Button></div>
+          {recentItems.length === 0 ? (
+            <div className="empty-list"><History size={28} /><p>Items you open will appear here.</p></div>
+          ) : (
+            <ul className="recent-list">
+              {recentItems.map((item) => {
+                const Icon = TYPE_ICONS[item.type] ?? BookOpenText;
+                return (
+                  <li key={`${item.type}-${item.id}`}>
+                    <Link to={TYPE_ROUTES[item.type](item.id)}>
+                      <Icon size={16} />
+                      <span><strong>{item.title || 'Untitled'}</strong><small>{item.snippet}</small></span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </Card>
       </div>
     </section>
