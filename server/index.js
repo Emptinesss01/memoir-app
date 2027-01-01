@@ -13,6 +13,8 @@ import collectionsRoutes from './routes/collections.routes.js';
 import searchRoutes from './routes/search.routes.js';
 import relationsRoutes from './routes/relations.routes.js';
 import recentRoutes from './routes/recent.routes.js';
+import statsRoutes from './routes/stats.routes.js';
+import settingsRoutes from './routes/settings.routes.js';
 
 const app = express();
 const port = Number(process.env.PORT || 3001);
@@ -39,6 +41,8 @@ app.use('/api/collections', collectionsRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/relations', relationsRoutes);
 app.use('/api/recent', recentRoutes);
+app.use('/api/stats', statsRoutes);
+app.use('/api/account', settingsRoutes);
 
 app.use('/api', (_req, res) => res.status(404).json({ errors: { api: 'Route not found.' } }));
 

@@ -1,9 +1,11 @@
 # memoir-app
 A personal knowledge management and journaling application for organizing notes, memories, bookmarks, and daily reflections.
 
-## Stage 1 status
+## Current status
 
-The project foundation is implemented: React/Vite client, Express API, SQLite schema, and secure cookie-based authentication.
+Stages 1–7 are implemented: authentication, application shell, notes, journal, bookmarks, collections, global search, related content, statistics, themes, settings, data export, and account deletion.
+
+Remaining roadmap work: final testing, README polish, and deployment instructions.
 
 ## Prerequisites
 

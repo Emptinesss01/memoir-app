@@ -7,6 +7,7 @@ import { RichTextEditor } from '../components/RichTextEditor.jsx';
 import { TagInput } from '../components/TagInput.jsx';
 import { MoodPicker } from '../components/MoodPicker.jsx';
 import { RelatedContent } from '../components/RelatedContent.jsx';
+import { useSettings } from '../hooks/useSettings.js';
 import { Button } from '../components/Button.jsx';
 
 function todayString() {
@@ -23,13 +24,14 @@ export function JournalEditorPage() {
   const [searchParams] = useSearchParams();
   const isEditing = Boolean(id);
   const navigate = useNavigate();
+  const { settings } = useSettings();
 
   const [entryId, setEntryId] = useState(id ?? null);
   const editing = Boolean(entryId);
   const [entryDate, setEntryDate] = useState(searchParams.get('date') || todayString());
   const [title, setTitle] = useState('');
   const [contentHtml, setContentHtml] = useState('');
-  const [mood, setMood] = useState('');
+  const [mood, setMood] = useState(() => settings.defaultMood || '');
   const [tags, setTags] = useState([]);
   const [allTags, setAllTags] = useState([]);
   const [loading, setLoading] = useState(isEditing);
@@ -39,6 +41,14 @@ export function JournalEditorPage() {
   useEffect(() => {
     taxonomyService.listTags().then((data) => setAllTags(data.tags.map((t) => t.name))).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (!editing && !entryId && settings.defaultMood) {
+      const timer = setTimeout(() => setMood((current) => current || settings.defaultMood), 0);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [editing, entryId, settings.defaultMood]);
 
   function fillEntry(entry) {
     setEntryId(String(entry.id));

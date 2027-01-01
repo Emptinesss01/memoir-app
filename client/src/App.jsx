@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
+import { SettingsProvider } from './context/SettingsContext.jsx';
 import { useAuth } from './hooks/useAuth.js';
 import { AuthLayout } from './pages/AuthPage.jsx';
 import { AppLayout } from './layouts/AppLayout.jsx';
@@ -25,6 +26,7 @@ function RootRoute() {
 export default function App() {
   return (
     <AuthProvider>
+      <SettingsProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<RootRoute />} />
@@ -48,6 +50,7 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
+      </SettingsProvider>
     </AuthProvider>
   );
 }
