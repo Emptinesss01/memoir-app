@@ -351,9 +351,9 @@ h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
 
 @media (max-width: 760px) {
   .app-shell { display: block; }
-  .mobile-header { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 0.75rem 1rem; background: rgba(248, 247, 244, 0.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
+  .mobile-header { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 0.75rem 1rem; background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
   .brand.compact { margin-bottom: 0; }
-  .menu-backdrop { position: fixed; inset: 0; z-index: 15; display: block; border: 0; background: rgba(41, 39, 36, 0.28); }
+  .menu-backdrop { position: fixed; inset: 0; z-index: 15; display: block; border: 0; background: rgba(0, 0, 0, 0.36); }
   .sidebar { position: fixed; top: 0; left: 0; width: min(86vw, 300px); height: 100dvh; padding: 1.25rem; transform: translateX(-105%); transition: transform 0.2s ease; box-shadow: var(--shadow); }
   .sidebar.is-open { transform: translateX(0); }
   .sidebar .brand { margin-bottom: 1.5rem; }

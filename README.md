@@ -1,43 +1,36 @@
-# memoir-app
-A personal knowledge management and journaling application for organizing notes, memories, bookmarks, and daily reflections.
+# Memoir
 
-## Current status
+**Your thoughts, stories, and knowledge in one place.**
 
-Stages 1–7 are implemented: authentication, application shell, notes, journal, bookmarks, collections, global search, related content, statistics, themes, settings, data export, and account deletion.
+Memoir is a personal knowledge management and journaling application for capturing notes, daily reflections, bookmarks, categories, tags, collections, related ideas, and activity statistics.
 
-Remaining roadmap work: final testing, README polish, and deployment instructions.
+## Features
 
-## Prerequisites
+- Secure registration, login, logout, and persistent sessions
+- Personalized dashboard with totals, recent activity, writing activity, top tags, and quick actions
+- Notes with rich text editing, categories, tags, pinning, archiving, restore, and search
+- Journal entries with moods, tags, writing prompts, search, and calendar view
+- Bookmark library with URL validation, descriptions, tags, collections, search, and copy/open actions
+- Global search across notes, journal entries, and bookmarks with type and date filters
+- Related content links between notes and journal entries
+- Recently accessed content tracking
+- Statistics dashboard with writing activity and mood/tag insights
+- Light and dark themes
+- Profile, password, preferences, JSON export, and account deletion settings
+- Responsive desktop and mobile layouts
 
-- Node.js 20 or newer
-- npm
+## Tech stack
 
-## Setup
+- React 19
+- Vite
+- React Router
+- Express
+- SQLite via `better-sqlite3`
+- HTTP-only cookie JWT sessions
+- bcrypt password hashing
+- Lucide React icons
 
-```bash
-cp .env.example .env
-npm install
-npm --prefix client install
-```
-
-Generate a strong JWT secret and place it in `.env`. The example value is only a placeholder.
-
-## Development
-
-```bash
-npm run dev
-```
-
-The client runs at `http://localhost:5173` and the API at `http://localhost:3001`. Vite proxies `/api` requests to the Express server.
-
-## Verification
-
-```bash
-npm run build
-npm --prefix client run lint
-```
-
-## Current architecture
+## Project structure
 
 ```text
 memoir-app/
@@ -59,3 +52,122 @@ memoir-app/
     ├── database/
     └── utils/
 ```
+
+## Prerequisites
+
+- Node.js 20 or newer
+- npm
+
+## Setup
+
+From the project root:
+
+```bash
+cp .env.example .env
+npm install
+npm --prefix client install
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+npm install
+npm --prefix client install
+```
+
+Generate a strong JWT secret:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Place the generated value in `.env`:
+
+```env
+JWT_SECRET=your-generated-secret
+```
+
+Do not commit `.env`.
+
+## Development
+
+```bash
+npm run dev
+```
+
+This starts:
+
+- React/Vite client: `http://localhost:5173`
+- Express API: `http://localhost:3001`
+
+Vite proxies `/api` requests to the Express server during development.
+
+## Verification
+
+```bash
+npm test
+npm --prefix client run lint
+npm run build
+```
+
+The test suite covers validation and HTML sanitization. Lint and build verify the frontend.
+
+## Production build
+
+```bash
+npm run build
+NODE_ENV=production npm start
+```
+
+On Windows PowerShell:
+
+```powershell
+npm run build
+$env:NODE_ENV="production"
+npm start
+```
+
+The Express server serves `client/dist` when `NODE_ENV=production`.
+
+## Environment variables
+
+```env
+NODE_ENV=development
+PORT=3001
+CLIENT_URL=http://localhost:5173
+DATABASE_PATH=./data/memoir.db
+JWT_SECRET=replace-with-a-long-random-secret
+```
+
+For production, set:
+
+- `NODE_ENV=production`
+- A strong unique `JWT_SECRET`
+- The deployed client URL in `CLIENT_URL`
+- A persistent `DATABASE_PATH` if your host does not preserve the default location
+
+## Security notes
+
+- Passwords are hashed with bcrypt.
+- Authentication uses HTTP-only cookies.
+- JWTs are signed with `JWT_SECRET`.
+- Every protected API route verifies the authenticated user.
+- All user-owned records are filtered by `user_id`.
+- Rich text content is sanitized server-side before storage.
+- Bookmark URLs are restricted to HTTP and HTTPS.
+- Account deletion requires password confirmation.
+- JSON export does not include password hashes.
+
+## Current implementation status
+
+All planned development stages have been implemented:
+
+1. Project foundation
+2. Main interface
+3. Notes management
+4. Journal
+5. Bookmark library
+6. Organization and search
+7. Statistics and settings
+8. Testing and finalization
