@@ -8,6 +8,7 @@ import { DashboardPage } from './pages/DashboardPage.jsx';
 import { NotesPage } from './pages/NotesPage.jsx';
 import { NoteEditorPage } from './pages/NoteEditorPage.jsx';
 import { JournalPage } from './pages/JournalPage.jsx';
+import { JournalEditorPage } from './pages/JournalEditorPage.jsx';
 import { BookmarksPage } from './pages/BookmarksPage.jsx';
 import { CollectionsPage } from './pages/CollectionsPage.jsx';
 import { SettingsPage } from './pages/SettingsPage.jsx';
@@ -33,6 +34,8 @@ export default function App() {
             <Route path="/notes/new" element={<NoteEditorPage />} />
             <Route path="/notes/:id/edit" element={<NoteEditorPage />} />
             <Route path="/journal" element={<JournalPage />} />
+            <Route path="/journal/new" element={<JournalEditorPage />} />
+            <Route path="/journal/:id/edit" element={<JournalEditorPage />} />
             <Route path="/bookmarks" element={<BookmarksPage />} />
             <Route path="/collections" element={<CollectionsPage />} />
             <Route path="/settings" element={<SettingsPage />} />

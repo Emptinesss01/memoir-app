@@ -176,6 +176,45 @@ h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
   .editor-actions .button { width: 100%; }
 }
 
+.journal-prompt { margin-bottom: 1.5rem; }
+.journal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.journal-toolbar .search-box { flex: 1; min-width: 220px; max-width: 420px; }
+.journal-list { display: grid; gap: 0.9rem; }
+.journal-entry-card { display: grid; gap: 0.5rem; padding: 1.25rem 1.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; color: inherit; transition: box-shadow 0.15s ease, transform 0.15s ease; }
+.journal-entry-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.journal-entry-date { display: flex; align-items: center; gap: 0.75rem; }
+.journal-entry-date strong { font-size: 0.85rem; color: var(--muted); font-weight: 650; }
+.journal-entry-card h3 { margin: 0; font-size: 1.1rem; letter-spacing: -0.01em; }
+.mood-badge { font-size: 0.75rem; font-weight: 700; border: 1px solid; border-radius: 999px; padding: 0.15rem 0.6rem; }
+.calendar-card { padding: 1.5rem; }
+.calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.calendar-header strong { font-size: 1.05rem; letter-spacing: -0.01em; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
+.calendar-weekday { text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; padding: 0.35rem 0; }
+.calendar-cell { position: relative; aspect-ratio: 1; min-height: 44px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text); font-size: 0.9rem; font-weight: 600; }
+.calendar-cell.empty { visibility: hidden; }
+.calendar-cell:hover { background: var(--surface-soft); }
+.calendar-cell.today { border-color: var(--accent); color: var(--accent); }
+.calendar-cell.has-entry { background: var(--accent-soft); }
+.mood-marker { position: absolute; bottom: 6px; width: 7px; height: 7px; border-radius: 50%; }
+.calendar-hint { margin: 1rem 0 0; text-align: center; font-size: 0.85rem; }
+
+.mood-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.mood-option { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+.mood-option:hover { border-color: var(--accent); color: var(--text); }
+.mood-option.active { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+.mood-dot { width: 10px; height: 10px; border-radius: 50%; }
+.journal-editor-head { display: flex; align-items: flex-end; gap: 1rem; }
+.journal-editor-head .note-title-input { flex: 1; }
+.journal-date-field { min-width: 150px; }
+.journal-date-field input { min-height: 46px; border: 1px solid var(--border); border-radius: 10px; padding: 0 0.75rem; background: var(--surface); color: var(--text); }
+
+@media (max-width: 640px) {
+  .journal-editor-head { flex-direction: column; align-items: stretch; }
+  .journal-date-field { width: 100%; }
+  .calendar-cell { min-height: 38px; font-size: 0.8rem; }
+}
+
 @media (max-width: 900px) {
   .stats-grid, .dashboard-grid { grid-template-columns: 1fr; }
   .dashboard-grid .prompt-card { grid-column: auto; }

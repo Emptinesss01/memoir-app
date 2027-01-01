@@ -81,3 +81,48 @@ export function validateTag(input = {}) {
   }
   return { errors, value: { name } };
 }
+
+export const MOODS = ['great', 'good', 'okay', 'low', 'rough'];
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+export function isValidEntryDate(value) {
+  if (typeof value !== 'string' || !DATE_PATTERN.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function normalizeTags(input) {
+  if (!Array.isArray(input)) return [];
+  return input.filter((t) => typeof t === 'string').map((t) => t.trim().toLowerCase()).filter(Boolean).slice(0, 20);
+}
+
+export function validateJournalEntry(input = {}, { partial = false } = {}) {
+  const errors = {};
+  const value = {};
+
+  if (!partial || input.title !== undefined) {
+    const title = typeof input.title === 'string' ? input.title.trim() : '';
+    if (title.length > 200) errors.title = 'Title must be 200 characters or fewer.';
+    else value.title = title;
+  }
+  if (!partial || input.content !== undefined) {
+    const content = typeof input.content === 'string' ? input.content : '';
+    if (content.length > 100000) errors.content = 'Content is too large.';
+    else value.content = content;
+  }
+  if (!partial || input.entryDate !== undefined) {
+    const entryDate = typeof input.entryDate === 'string' ? input.entryDate : '';
+    if (!isValidEntryDate(entryDate)) errors.entryDate = 'A valid date (YYYY-MM-DD) is required.';
+    else value.entryDate = entryDate;
+  }
+  if (!partial || input.mood !== undefined) {
+    const mood = typeof input.mood === 'string' ? input.mood : '';
+    if (mood && !MOODS.includes(mood)) errors.mood = 'Invalid mood.';
+    else value.mood = mood || null;
+  }
+  if (!partial || input.tags !== undefined) {
+    value.tags = normalizeTags(input.tags);
+  }
+
+  return { errors, value };
+}
