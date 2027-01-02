@@ -143,6 +143,35 @@ npm start
 
 The Express server serves `client/dist` when `NODE_ENV=production`.
 
+## Deploying to Railway
+
+Memoir deploys to Railway as a single service (React client is served by Express in production).
+
+1. Push the repository to GitHub.
+2. In Railway, create a new project → **Deploy from GitHub repo** → select `memoir-app`.
+3. Add a persistent volume so SQLite data survives redeploys:
+   - Service → **Settings → Volumes → Add Volume**
+   - Mount path: `/data`
+4. Set environment variables (Service → **Variables**):
+
+   ```env
+   NODE_ENV=production
+   JWT_SECRET=<long-random-secret>
+   DATABASE_PATH=/data/memoir.db
+   CLIENT_URL=https://<your-railway-domain>
+   ```
+
+5. Generate a public domain: Service → **Settings → Networking → Generate Domain**.
+6. Deploy. Railway builds the client (`npm run build`) and starts the API (`npm start`); `/api/health` is the healthcheck.
+
+Generate a secret with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+> Without a volume, SQLite data is stored on Railway's ephemeral filesystem and is lost on every redeploy. The volume is required for a real deployment.
+
 ## Environment variables
 
 ```env
