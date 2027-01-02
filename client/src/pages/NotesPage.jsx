@@ -5,6 +5,7 @@ import { notesService } from '../services/notes.service.js';
 import { NoteCard } from '../components/NoteCard.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { Button } from '../components/Button.jsx';
+import { useConfirm } from '../hooks/useConfirm.js';
 
 const TABS = [
   { key: 'all', label: 'All notes' },
@@ -21,6 +22,7 @@ export function NotesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const debounceRef = useRef(null);
+  const confirm = useConfirm();
 
   useEffect(() => {
     debounceRef.current = setTimeout(() => setDebouncedSearch(search.trim()), 300);
@@ -66,7 +68,7 @@ export function NotesPage() {
   }
 
   async function deleteNote(note) {
-    if (!window.confirm(`Delete "${note.title || 'Untitled note'}"? This cannot be undone.`)) return;
+    if (!(await confirm(`Delete "${note.title || 'Untitled note'}"? This cannot be undone.`))) return;
     setNotes((list) => list.filter((n) => n.id !== note.id));
     try {
       await notesService.remove(note.id);

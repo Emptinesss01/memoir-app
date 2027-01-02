@@ -4,6 +4,7 @@ import { Download, KeyRound, Sun, Moon, Trash2, UserRound } from 'lucide-react';
 import { accountService } from '../services/settings.service.js';
 import { useAuth } from '../hooks/useAuth.js';
 import { useSettings } from '../hooks/useSettings.js';
+import { useConfirm } from '../hooks/useConfirm.js';
 import { MOODS } from '../utils/moods.js';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { Button } from '../components/Button.jsx';
@@ -24,6 +25,7 @@ export function SettingsPage() {
   const [savingPassword, setSavingPassword] = useState(false);
   const [savingSettings, setSavingSettings] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const confirm = useConfirm();
 
   async function run(action, successMessage) {
     setError('');
@@ -40,6 +42,7 @@ export function SettingsPage() {
     event.preventDefault();
     setSavingProfile(true);
     await run(async () => {
+      await accountService.updateProfile({ displayName: displayName.trim() });
       await refreshUser();
     }, 'Profile updated.');
     setSavingProfile(false);
@@ -88,7 +91,7 @@ export function SettingsPage() {
 
   async function deleteAccount(event) {
     event.preventDefault();
-    if (!window.confirm('This will permanently delete your Memoir account and all data. Continue?')) return;
+    if (!(await confirm('This will permanently delete your Memoir account and all data. Continue?', { title: 'Delete account?', confirmLabel: 'Delete account' }))) return;
     setDeleting(true);
     setError('');
     try {

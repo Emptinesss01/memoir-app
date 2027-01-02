@@ -9,6 +9,7 @@ import { MoodPicker } from '../components/MoodPicker.jsx';
 import { RelatedContent } from '../components/RelatedContent.jsx';
 import { useSettings } from '../hooks/useSettings.js';
 import { Button } from '../components/Button.jsx';
+import { useConfirm } from '../hooks/useConfirm.js';
 
 function todayString() {
   const now = new Date();
@@ -37,6 +38,7 @@ export function JournalEditorPage() {
   const [loading, setLoading] = useState(isEditing);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const confirm = useConfirm();
 
   useEffect(() => {
     taxonomyService.listTags().then((data) => setAllTags(data.tags.map((t) => t.name))).catch(() => {});
@@ -101,7 +103,7 @@ export function JournalEditorPage() {
   }
 
   async function handleDelete() {
-    if (!window.confirm('Delete this journal entry? This cannot be undone.')) return;
+    if (!(await confirm('Delete this journal entry? This cannot be undone.'))) return;
     try {
       await journalService.remove(entryId);
       navigate('/journal');

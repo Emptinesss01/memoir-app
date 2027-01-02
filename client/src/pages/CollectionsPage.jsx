@@ -5,6 +5,7 @@ import { PageHeader } from '../components/PageHeader.jsx';
 import { Button } from '../components/Button.jsx';
 import { Card } from '../components/Card.jsx';
 import { formatDate } from '../utils/format.js';
+import { useConfirm } from '../hooks/useConfirm.js';
 
 export function CollectionsPage() {
   const [collections, setCollections] = useState([]);
@@ -14,6 +15,7 @@ export function CollectionsPage() {
   const [creating, setCreating] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [editForm, setEditForm] = useState({ name: '', description: '' });
+  const confirm = useConfirm();
 
   useEffect(() => {
     collectionsService.list()
@@ -66,7 +68,7 @@ export function CollectionsPage() {
   }
 
   async function deleteCollection(collection) {
-    if (!window.confirm(`Delete collection "${collection.name}"? Its bookmarks will become uncategorized.`)) return;
+    if (!(await confirm(`Delete collection "${collection.name}"? Its bookmarks will become uncategorized.`))) return;
     setError('');
     try {
       await collectionsService.remove(collection.id);

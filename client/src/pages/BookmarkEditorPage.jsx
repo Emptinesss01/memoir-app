@@ -5,6 +5,7 @@ import { bookmarksService, collectionsService } from '../services/bookmarks.serv
 import { taxonomyService } from '../services/notes.service.js';
 import { TagInput } from '../components/TagInput.jsx';
 import { Button } from '../components/Button.jsx';
+import { useConfirm } from '../hooks/useConfirm.js';
 
 export function BookmarkEditorPage() {
   const { id } = useParams();
@@ -22,6 +23,7 @@ export function BookmarkEditorPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [urlError, setUrlError] = useState('');
+  const confirm = useConfirm();
 
   useEffect(() => {
     collectionsService.list().then((data) => setCollections(data.collections)).catch(() => {});
@@ -83,7 +85,7 @@ export function BookmarkEditorPage() {
   }
 
   async function handleDelete() {
-    if (!window.confirm('Delete this bookmark?')) return;
+    if (!(await confirm('Delete this bookmark?'))) return;
     try {
       await bookmarksService.remove(id);
       navigate('/bookmarks');

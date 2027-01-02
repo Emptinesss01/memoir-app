@@ -6,6 +6,7 @@ import { RichTextEditor } from '../components/RichTextEditor.jsx';
 import { TagInput } from '../components/TagInput.jsx';
 import { RelatedContent } from '../components/RelatedContent.jsx';
 import { Button } from '../components/Button.jsx';
+import { useConfirm } from '../hooks/useConfirm.js';
 
 export function NoteEditorPage() {
   const { id } = useParams();
@@ -23,6 +24,7 @@ export function NoteEditorPage() {
   const [loading, setLoading] = useState(isEditing);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const confirm = useConfirm();
 
   useEffect(() => {
     taxonomyService.listCategories().then((data) => setCategories(data.categories)).catch(() => {});
@@ -80,7 +82,7 @@ export function NoteEditorPage() {
   }
 
   async function handleDelete() {
-    if (!window.confirm('Delete this note? This cannot be undone.')) return;
+    if (!(await confirm('Delete this note? This cannot be undone.'))) return;
     try {
       await notesService.remove(id);
       navigate('/notes');

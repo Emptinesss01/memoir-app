@@ -5,6 +5,7 @@ import { bookmarksService, collectionsService } from '../services/bookmarks.serv
 import { BookmarkCard } from '../components/BookmarkCard.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { Button } from '../components/Button.jsx';
+import { useConfirm } from '../hooks/useConfirm.js';
 
 export function BookmarksPage() {
   const [search, setSearch] = useState('');
@@ -17,6 +18,7 @@ export function BookmarksPage() {
   const [error, setError] = useState('');
   const [newCollection, setNewCollection] = useState('');
   const [showNewCollection, setShowNewCollection] = useState(false);
+  const confirm = useConfirm();
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search.trim()), 300);
@@ -60,7 +62,7 @@ export function BookmarksPage() {
   }
 
   async function deleteCollection(collection) {
-    if (!window.confirm(`Delete collection "${collection.name}"? Bookmarks in it will become uncategorized.`)) return;
+    if (!(await confirm(`Delete collection "${collection.name}"? Bookmarks in it will become uncategorized.`))) return;
     try {
       await collectionsService.remove(collection.id);
       setCollections((list) => list.filter((c) => c.id !== collection.id));
@@ -72,7 +74,7 @@ export function BookmarksPage() {
   }
 
   async function deleteBookmark(bookmark) {
-    if (!window.confirm(`Delete "${bookmark.title}"?`)) return;
+    if (!(await confirm(`Delete "${bookmark.title}"?`))) return;
     setBookmarks((list) => list.filter((b) => b.id !== bookmark.id));
     try {
       await bookmarksService.remove(bookmark.id);
